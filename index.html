@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТермоПлюс — Интеллектуальная термокружка с активным нагревом и охлаждением</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            milk: '#F5F4F0',
+            graphite: '#1C1C1C',
+            muted: '#6E6D68',
+            warm: '#E85D04',
+            cold: '#0096C7',
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(28, 28, 28, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F5F4F0;
+      color: #1C1C1C;
+      font-family: 'Inter', sans-serif;
+    }
+
+    input[type="range"].temp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #E5E4DF;
+      outline: none;
+    }
+
+    input[type="range"].temp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1C1C1C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].temp-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1C1C1C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    @keyframes floatSteam {
+      0% {
+        transform: translateY(0) scale(0.95);
+        opacity: 0;
+      }
+      40% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-28px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .steam-wave {
+      animation: floatSteam 2.6s infinite ease-out;
+    }
+    .steam-wave-delay {
+      animation: floatSteam 2.6s infinite ease-out 1.1s;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-graphite selection:text-white">
+
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-40 bg-milk/90 backdrop-blur-md border-b border-graphite/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-graphite text-white flex items-center justify-center font-extrabold text-lg">
+          Т+
+        </div>
+        <span class="font-extrabold text-xl tracking-tight text-graphite">ТермоПлюс</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#problem" class="hover:text-graphite transition-colors">Проблема</a>
+        <a href="#features" class="hover:text-graphite transition-colors">Преимущества</a>
+        <a href="#tech" class="hover:text-graphite transition-colors">Технологии</a>
+        <a href="#compare" class="hover:text-graphite transition-colors">Сравнение</a>
+        <a href="#investors" class="hover:text-graphite transition-colors">Рынок и экономика</a>
+        <a href="#contacts" class="hover:text-graphite transition-colors">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="#contacts"
+          class="px-5 py-2.5 rounded-full bg-graphite text-white text-sm font-medium hover:bg-graphite/90 transition-all shadow-sm"
+        >
+          Контакты
+        </a>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Открыть меню"
+          class="lg:hidden p-2.5 rounded-xl border border-graphite/15 text-graphite hover:bg-white transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-graphite/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#problem" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-milk">Проблема</a>
+      <a href="#features" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-milk">Преимущества</a>
+      <a href="#tech" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-milk">Технологии</a>
+      <a href="#compare" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-milk">Сравнение</a>
+      <a href="#investors" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-milk">Рынок и экономика</a>
+      <a href="#contacts" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-graphite hover:bg-milk">Контакты</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <section class="pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-graphite/10 text-xs sm:text-sm font-medium text-graphite shadow-sm">
+              <span id="heroStatusDot" class="w-2.5 h-2.5 rounded-full bg-warm transition-colors duration-300"></span>
+              <span>Двусторонняя терморегуляция • Точность ±1°C</span>
+            </div>
+
+            <h1 class="font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.12] tracking-tight text-graphite">
+              ТермоПлюс — интеллектуальная термокружка с активным нагревом и охлаждением
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-muted leading-relaxed max-w-2xl">
+              Автономная термокружка, которая доводит напиток до заданной температуры с точностью до 1°C и автоматически удерживает её до 8 часов в течение всего дня.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a
+                href="#tech"
+                class="px-7 py-4 rounded-2xl bg-graphite text-white font-bold text-base hover:bg-graphite/90 transition-all shadow-soft flex items-center justify-center gap-2"
+              >
+                <span>Технологии внутри</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <a
+                href="#contacts"
+                class="px-7 py-4 rounded-2xl bg-white text-graphite border border-graphite/15 font-bold text-base hover:bg-graphite/5 transition-all text-center"
+              >
+                Связаться с руководителем
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-graphite/10 max-w-xl">
+              <div>
+                <div class="font-extrabold text-xl sm:text-2xl text-graphite">±1°C</div>
+                <div class="text-xs sm:text-sm text-muted mt-0.5">Точность контроля</div>
+              </div>
+              <div>
+                <div class="font-extrabold text-xl sm:text-2xl text-graphite">до 8 ч</div>
+                <div class="text-xs sm:text-sm text-muted mt-0.5">Автономной работы</div>
+              </div>
+              <div>
+                <div class="font-extrabold text-xl sm:text-2xl text-graphite">2 в 1</div>
+                <div class="text-xs sm:text-sm text-muted mt-0.5">Нагрев и охлаждение</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: интерактивный макет кружки -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-graphite/10">
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="text-xs font-semibold uppercase tracking-wider text-muted">Интерактивный тест</span>
+                <div class="flex items-center gap-1.5 bg-milk p-1 rounded-xl">
+                  <button
+                    type="button"
+                    id="presetColdBtn"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-muted hover:text-graphite"
+                  >
+                    ❄️ 8°C
+                  </button>
+                  <button
+                    type="button"
+                    id="presetHotBtn"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-warm text-white shadow-sm"
+                  >
+                    ☕ 65°C
+                  </button>
+                </div>
+              </div>
+
+              <!-- Макет кружки -->
+              <div class="relative h-72 sm:h-80 flex flex-col items-center justify-center rounded-2xl bg-milk/70 overflow-hidden mb-6">
+                <div
+                  id="mugGlow"
+                  class="absolute w-48 h-48 rounded-full blur-3xl opacity-30 transition-colors duration-500"
+                  style="background: #E85D04;"
+                ></div>
+
+                <div id="steamContainer" class="relative z-10 flex gap-3 -mb-2 h-10 items-end transition-opacity duration-300">
+                  <div class="w-1.5 h-7 rounded-full bg-graphite/25 blur-[2px] steam-wave"></div>
+                  <div class="w-2 h-9 rounded-full bg-graphite/30 blur-[2px] steam-wave-delay"></div>
+                  <div class="w-1.5 h-6 rounded-full bg-graphite/20 blur-[2px] steam-wave"></div>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                  <div class="w-32 sm:w-36 h-8 rounded-t-2xl bg-gradient-to-r from-[#141414] via-[#2C2C2C] to-[#141414] border-b border-white/10 shadow-md relative overflow-hidden">
+                    <div id="lidFrost" class="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-0 transition-opacity duration-500"></div>
+                  </div>
+                  <div class="w-32 sm:w-36 h-44 sm:h-48 rounded-b-3xl bg-gradient-to-r from-[#121212] via-[#292929] to-[#121212] shadow-2xl flex flex-col items-center justify-between py-5 px-3 relative overflow-hidden">
+                    <div
+                      id="bodyFrost"
+                      class="absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none"
+                      style="background-image: radial-gradient(rgba(255,255,255,0.5) 1px, transparent 0); background-size: 8px 8px;"
+                    ></div>
+
+                    <div class="relative z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 border border-white/15">
+                      <span id="mugLedDot" class="w-2 h-2 rounded-full bg-warm"></span>
+                      <span id="mugDisplayTemp" class="text-white font-bold text-xs tracking-wider">65°C</span>
+                    </div>
+
+                    <div class="relative z-10 text-white/90 font-bold text-base sm:text-lg tracking-tight">
+                      ТермоПлюс
+                    </div>
+
+                    <div id="peltierRing" class="relative z-10 w-20 h-1 rounded-full bg-warm transition-colors duration-300"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ползунок -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div id="modeLabel" class="font-bold text-sm text-graphite">Режим: Активный нагрев</div>
+                    <div id="modeSubLabel" class="text-xs text-muted">Оптимальная зона 60–70°C для кофе и чая</div>
+                  </div>
+                  <div id="tempBadge" class="font-extrabold text-2xl text-warm transition-colors">
+                    65°C
+                  </div>
+                </div>
+
+                <input
+                  id="tempSlider"
+                  type="range"
+                  min="4"
+                  max="70"
+                  value="65"
+                  aria-label="Выбор целевой температуры"
+                  class="w-full temp-slider"
+                />
+
+                <div class="flex justify-between text-[11px] font-medium text-muted">
+                  <span>4°C (Охлаждение)</span>
+                  <span>37°C</span>
+                  <span>70°C (Нагрев)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРОБЛЕМА И ЦЕЛЕВАЯ АУДИТОРИЯ -->
+    <section id="problem" class="py-16 sm:py-24 bg-white border-y border-graphite/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-muted">Проблема и целевая аудитория</span>
+            <h2 class="font-extrabold text-3xl sm:text-4xl text-graphite mt-2 tracking-tight">
+              Почему обычные кружки и термосы не справляются
+            </h2>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-milk border border-graphite/10 max-w-md">
+            <div class="text-xs font-bold uppercase tracking-wider text-graphite mb-1">Кто наш клиент?</div>
+            <p class="text-sm text-muted leading-relaxed">
+              Возраст <strong>20–45 лет</strong>: городские жители, студенты, офисные сотрудники, автомобилисты и путешественники.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div class="p-6 sm:p-7 rounded-3xl bg-milk border border-graphite/5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-warm/10 text-warm text-xs font-bold mb-4">Слишком горячо</span>
+              <div class="font-extrabold text-3xl sm:text-4xl text-graphite tracking-tight">80–95°C</div>
+              <div class="text-sm font-semibold text-graphite mt-1">против комфортных 60–70°C</div>
+            </div>
+            <p class="text-sm text-muted mt-4 leading-relaxed">
+              Температура свежесваренного кофе составляет 80–95°C, тогда как комфортная температура для питья — 60–70°C.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-3xl bg-milk border border-graphite/5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-warm/10 text-warm text-xs font-bold mb-4">Быстрое остывание</span>
+              <div class="font-extrabold text-3xl sm:text-4xl text-graphite tracking-tight">2–3°C</div>
+              <div class="text-sm font-semibold text-graphite mt-1">потери каждую минуту</div>
+            </div>
+            <p class="text-sm text-muted mt-4 leading-relaxed">
+              До 2–3°C в минуту напиток теряет в первые минуты после наливания без активной системы поддержания температуры.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-3xl bg-milk border border-graphite/5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-cold/10 text-cold text-xs font-bold mb-4">Таяние льда</span>
+              <div class="font-extrabold text-3xl sm:text-4xl text-graphite tracking-tight">10–20 мин</div>
+              <div class="text-sm font-semibold text-graphite mt-1">среднее время таяния</div>
+            </div>
+            <p class="text-sm text-muted mt-4 leading-relaxed">
+              Всего за 10–20 минут лёд полностью тает при комнатной температуре, и прохладительный напиток нагревается.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-3xl bg-milk border border-graphite/5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-cold/10 text-cold text-xs font-bold mb-4">Потеря вкуса</span>
+              <div class="font-extrabold text-3xl sm:text-4xl text-graphite tracking-tight">20–30%</div>
+              <div class="text-sm font-semibold text-graphite mt-1">превращается в воду</div>
+            </div>
+            <p class="text-sm text-muted mt-4 leading-relaxed">
+              20–30% объёма холодного напитка после добавления льда превращается в талую воду, теряя насыщенность и вкус.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 sm:mt-10 p-6 sm:p-9 rounded-3xl bg-graphite text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60">
+              <span class="w-2 h-2 rounded-full bg-warm"></span>
+              <span>Наше решение</span>
+            </div>
+            <h3 class="font-bold text-xl sm:text-2xl leading-snug">
+              ТермоПлюс исключает ожидание охлаждения и разбавление льдом
+            </h3>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed">
+              Автономная термокружка с активным нагревом и охлаждением сама доводит напиток до комфортной температуры и автоматически поддерживает её в течение всего дня.
+            </p>
+          </div>
+          <a
+            href="#tech"
+            class="shrink-0 px-6 py-3.5 rounded-2xl bg-white text-graphite font-bold text-sm hover:bg-milk transition-colors"
+          >
+            Изучить устройство
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 КЛЮЧЕВЫХ ПРЕИМУЩЕСТВА -->
+    <section id="features" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-muted">Преимущества</span>
+          <h2 class="font-extrabold text-3xl sm:text-4xl text-graphite mt-2 tracking-tight">
+            Четыре принципа идеального напитка
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-7 sm:p-8 rounded-3xl bg-white border border-graphite/10 shadow-sm flex items-start gap-5">
+            <div class="w-12 h-12 rounded-2xl bg-graphite text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl text-graphite">Точное управление</h3>
+              <p class="text-muted text-sm sm:text-base mt-2 leading-relaxed">
+                Доводит напиток до заданной температуры с точностью до 1°C — без перегрева и переохлаждения.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-7 sm:p-8 rounded-3xl bg-white border border-graphite/10 shadow-sm flex items-start gap-5">
+            <div class="w-12 h-12 rounded-2xl bg-graphite text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl text-graphite">Автоматическая поддержка</h3>
+              <p class="text-muted text-sm sm:text-base mt-2 leading-relaxed">
+                Поддерживает комфортную температуру автоматически, без вашего участия — в офисе, на учёбе или за рулём.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-7 sm:p-8 rounded-3xl bg-white border border-graphite/10 shadow-sm flex items-start gap-5">
+            <div class="w-12 h-12 rounded-2xl bg-graphite text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="7" width="16" height="10" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 11v2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl text-graphite">Полная автономность</h3>
+              <p class="text-muted text-sm sm:text-base mt-2 leading-relaxed">
+                Работает от встроенного аккумулятора до 8 часов без привязки к розетке или настольной подставке.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-7 sm:p-8 rounded-3xl bg-white border border-graphite/10 shadow-sm flex items-start gap-5">
+            <div class="w-12 h-12 rounded-2xl bg-graphite text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl text-graphite">Без разбавления</h3>
+              <p class="text-muted text-sm sm:text-base mt-2 leading-relaxed">
+                Исключает ожидание естественного остывания горячего кофе и разбавление холодных напитков льдом.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТЕХНОЛОГИИ ВНУТРИ -->
+    <section id="tech" class="py-16 sm:py-24 bg-white border-y border-graphite/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 sm:mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-muted">Технологии</span>
+          <h2 class="font-extrabold text-3xl sm:text-4xl text-graphite mt-2 tracking-tight">
+            Техническое решение внутри «ТермоПлюс»
+          </h2>
+          <p class="text-muted text-base sm:text-lg mt-3 leading-relaxed">
+            Термокружка объединяет систему автоматического контроля температуры с точностью до 1°C и автономное аккумуляторное питание.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div class="p-7 sm:p-8 rounded-3xl bg-milk border border-graphite/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-white text-graphite font-bold text-xs border border-graphite/10">Шаг 01 • Измерение</span>
+                <span class="text-xs font-mono text-muted">DS18B20</span>
+              </div>
+              <h3 class="font-bold text-xl text-graphite">Цифровой датчик температуры</h3>
+              <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                Датчик температуры DS18B20 устанавливается внутри термокружки и непрерывно измеряет текущую температуру напитка с последующей передачей данных в микроконтроллер.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-graphite/10 flex items-center justify-between text-xs font-semibold text-graphite">
+              <span>Контроль жидкости в реальном времени</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="p-7 sm:p-8 rounded-3xl bg-milk border border-graphite/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-white text-graphite font-bold text-xs border border-graphite/10">Шаг 02 • Управление</span>
+                <span class="text-xs font-mono text-muted">STM32</span>
+              </div>
+              <h3 class="font-bold text-xl text-graphite">Микроконтроллер STM32</h3>
+              <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                Обработка данных и управление терморегуляцией осуществляются микроконтроллером STM32, который анализирует показания датчика и точно регулирует подачу мощности.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-graphite/10 flex items-center justify-between text-xs font-semibold text-graphite">
+              <span>Стабилизация с точностью ±1°C</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="p-7 sm:p-8 rounded-3xl bg-graphite text-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-white font-bold text-xs">Шаг 03 • Терморегуляция</span>
+                <span class="text-xs font-mono text-white/70">TEC1-12706</span>
+              </div>
+              <h3 class="font-bold text-xl text-white">Термоэлектрический модуль Пельтье</h3>
+              <p class="text-sm sm:text-base text-white/80 mt-3 leading-relaxed">
+                Модуль Пельтье используется в качестве активного элемента терморегулирования и обеспечивает как нагрев, так и охлаждение напитка в зависимости от выбранного режима работы.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-white">
+              <span>Реверсивный нагрев и холод</span>
+              <span class="text-warm">●</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СРАВНЕНИЕ С АНАЛОГАМИ -->
+    <section id="compare" class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-muted">Конкуренты</span>
+          <h2 class="font-extrabold text-3xl sm:text-4xl text-graphite mt-2 tracking-tight">
+            Сравнение «ТермоПлюс» с аналогами
+          </h2>
+          <p class="text-muted text-sm sm:text-base mt-3">
+            В отличие от обычных термокружек и решений только с подогревом, «ТермоПлюс» обеспечивает полноценную двустороннюю терморегуляцию.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-graphite/10 shadow-soft overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-graphite/10 bg-milk/60">
+                  <th class="py-4 px-5 sm:px-7 text-xs sm:text-sm font-bold uppercase tracking-wider text-muted">Критерий</th>
+                  <th class="py-4 px-4 sm:px-6 text-xs sm:text-sm font-bold text-muted text-center">Обычная термокружка</th>
+                  <th class="py-4 px-4 sm:px-6 text-xs sm:text-sm font-bold text-muted text-center">Ember Mug</th>
+                  <th class="py-4 px-5 sm:px-7 text-sm sm:text-base font-extrabold text-white bg-graphite text-center">ТермоПлюс</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-graphite/10 text-sm sm:text-base">
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-semibold text-graphite">Активный нагрев</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-bold">✖</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-graphite font-bold">✔</td>
+                  <td class="py-4 px-5 sm:px-7 text-center bg-graphite text-warm font-extrabold text-lg">✔</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-semibold text-graphite">Охлаждение</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-bold">✖</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-bold">✖</td>
+                  <td class="py-4 px-5 sm:px-7 text-center bg-graphite text-cold font-extrabold text-lg">✔</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-semibold text-graphite">Автономность</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-graphite font-bold">✔</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-medium">Частично</td>
+                  <td class="py-4 px-5 sm:px-7 text-center bg-graphite text-white font-extrabold text-lg">✔</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-semibold text-graphite">Точная стабилизация</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-bold">✖</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-medium">Частично</td>
+                  <td class="py-4 px-5 sm:px-7 text-center bg-graphite text-white font-extrabold text-lg">✔</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-semibold text-graphite">Двусторонняя терморегуляция</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-bold">✖</td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-muted font-bold">✖</td>
+                  <td class="py-4 px-5 sm:px-7 text-center bg-graphite text-warm font-extrabold text-lg">✔</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК РЫНКА И ЭКОНОМИКИ -->
+    <section id="investors" class="py-16 sm:py-24 bg-white border-t border-graphite/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-graphite/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-muted">Бизнес-модель и инвестиции</span>
+            <h2 class="font-extrabold text-3xl sm:text-4xl text-graphite mt-2 tracking-tight">
+              Анализ рынка и экономика проекта
+            </h2>
+            <p class="text-muted text-sm sm:text-base mt-2">
+              Оценка рынка РФ (TAM / SAM / SOM), финансовая модель на 3 года, B2B-направление и структура расходов гранта.
+            </p>
+          </div>
+
+          <button
+            id="toggleInvestorsBtn"
+            type="button"
+            aria-expanded="true"
+            class="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-milk border border-graphite/15 text-sm font-semibold text-graphite hover:bg-graphite hover:text-white transition-colors"
+          >
+            <span id="toggleInvestorsText">Свернуть раздел</span>
+            <svg id="toggleInvestorsIcon" class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="investorsBody" class="pt-10 space-y-12">
+          
+          <!-- 1. TAM / SAM / SOM -->
+          <div>
+            <h3 class="font-bold text-xl text-graphite mb-5">Анализ рынка (TAM / SAM / SOM)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-6 rounded-3xl bg-milk border border-graphite/10">
+                <div class="text-xs font-bold uppercase tracking-wider text-muted">TAM • Общий объём рынка</div>
+                <div class="font-extrabold text-3xl text-graphite mt-2">25 млрд ₽</div>
+                <p class="text-sm text-muted mt-2">Рынок термокружек и аксессуаров для напитков в РФ в год.</p>
+              </div>
+              <div class="p-6 rounded-3xl bg-milk border border-graphite/10">
+                <div class="text-xs font-bold uppercase tracking-wider text-muted">SAM • Доступный объём</div>
+                <div class="font-extrabold text-3xl text-graphite mt-2">8–10 млрд ₽</div>
+                <p class="text-sm text-muted mt-2">Сегмент городских жителей 20–45 лет — около 30 млн человек.</p>
+              </div>
+              <div class="p-6 rounded-3xl bg-graphite text-white">
+                <div class="text-xs font-bold uppercase tracking-wider text-white/60">SOM • Достижимая доля</div>
+                <div class="font-extrabold text-3xl mt-2">5–8 млн ₽</div>
+                <p class="text-sm text-white/80 mt-2">Реалистичная доля рынка в первые 3 года — 0,05% от общего рынка.</p>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-muted mt-3">
+              Рост обеспечивается трендами на мобильность, удалённую работу и персонализацию потребления.
+            </p>
+          </div>
+
+          <!-- 2. Экономика проекта на 3 года -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-4 p-6 sm:p-7 rounded-3xl bg-milk border border-graphite/10 flex flex-col justify-between space-y-5">
+              <div>
+                <h3 class="font-bold text-xl text-graphite">Юнит-экономика</h3>
+                <p class="text-sm text-muted mt-1">Ключевые параметры производства и реализации</p>
+              </div>
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-white border border-graphite/5">
+                  <div class="text-xs text-muted">Себестоимость</div>
+                  <div class="font-extrabold text-2xl text-graphite mt-0.5">3 000 ₽ <span class="text-sm font-normal text-muted">/ ед.</span></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-graphite/5">
+                  <div class="text-xs text-muted">Розничная цена</div>
+                  <div class="font-extrabold text-2xl text-graphite mt-0.5">5 000–7 000 ₽</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-graphite text-white">
+                  <div class="text-xs text-white/65">Год 3 — B2B</div>
+                  <div class="font-bold text-base mt-0.5">Подключение корпоративного сегмента</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 p-6 sm:p-7 rounded-3xl bg-milk border border-graphite/10 flex flex-col justify-between">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-xl text-graphite">План продаж и выручки на 3 года</h3>
+                  <p class="text-sm text-muted mt-1">Выберите этап для детального просмотра показателей</p>
+                </div>
+                <div class="inline-flex p-1 rounded-xl bg-white border border-graphite/10 self-start">
+                  <button type="button" data-year="1" id="finBtn1" class="fin-year-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-muted hover:text-graphite">1 год</button>
+                  <button type="button" data-year="2" id="finBtn2" class="fin-year-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-muted hover:text-graphite">2 год</button>
+                  <button type="button" data-year="3" id="finBtn3" class="fin-year-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-graphite text-white shadow-sm">3 год</button>
+                </div>
+              </div>
+
+              <div class="mt-6 grid grid-cols-3 gap-3 sm:gap-5 items-end h-44 pt-4 px-2 sm:px-4 bg-white rounded-2xl border border-graphite/5 pb-4">
+                <button type="button" data-year="1" class="fin-year-btn flex flex-col items-center justify-end h-full group focus:outline-none">
+                  <span class="text-[11px] font-bold text-muted mb-1.5">до 100 тыс. ₽</span>
+                  <div id="barYear1" class="w-12 sm:w-16 rounded-t-xl bg-graphite/25 group-hover:bg-graphite/40 transition-all duration-300" style="height: 16%"></div>
+                  <span class="text-xs font-bold text-graphite mt-2">Год 1</span>
+                </button>
+                <button type="button" data-year="2" class="fin-year-btn flex flex-col items-center justify-end h-full group focus:outline-none">
+                  <span class="text-[11px] font-bold text-muted mb-1.5">1–2 млн ₽</span>
+                  <div id="barYear2" class="w-12 sm:w-16 rounded-t-xl bg-graphite/45 group-hover:bg-graphite/65 transition-all duration-300" style="height: 44%"></div>
+                  <span class="text-xs font-bold text-graphite mt-2">Год 2</span>
+                </button>
+                <button type="button" data-year="3" class="fin-year-btn flex flex-col items-center justify-end h-full group focus:outline-none">
+                  <span class="text-[11px] font-bold text-warm mb-1.5">5–8 млн ₽</span>
+                  <div id="barYear3" class="w-12 sm:w-16 rounded-t-xl bg-warm transition-all duration-300" style="height: 100%"></div>
+                  <span class="text-xs font-bold text-graphite mt-2">Год 3</span>
+                </button>
+              </div>
+
+              <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-white border border-graphite/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span id="finDetailBadge" class="text-xs font-bold uppercase tracking-wider text-warm">3 год • Масштабирование и B2B</span>
+                  <div id="finDetailTitle" class="font-extrabold text-xl text-graphite mt-0.5">1 000–1 200 шт. → 5–8 млн ₽</div>
+                </div>
+                <div id="finDetailDesc" class="text-xs sm:text-sm text-muted max-w-xs">
+                  Выход на планируемую долю SOM (0,05% рынка РФ) и подключение корпоративного сегмента B2B.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Структура расходов гранта (1 000 000 ₽) -->
+          <div class="p-6 sm:p-8 rounded-3xl bg-milk border border-graphite/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h3 class="font-bold text-xl text-graphite">Структура расходов гранта — 1 000 000 ₽</h3>
+                <p class="text-sm text-muted mt-1">Средства гранта направляются на ключевые этапы создания продукта</p>
+              </div>
+              <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-graphite/10 font-bold text-sm text-graphite">
+                1 000 000 ₽ • 100%
+              </span>
+            </div>
+
+            <div class="w-full h-4 rounded-full bg-white p-0.5 border border-graphite/10 flex gap-1 overflow-hidden mb-8">
+              <div class="h-full bg-graphite rounded-l-full" style="width: 42%"></div>
+              <div class="h-full bg-warm" style="width: 26%"></div>
+              <div class="h-full bg-cold" style="width: 23%"></div>
+              <div class="h-full bg-muted rounded-r-full" style="width: 9%"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="p-5 rounded-2xl bg-white border border-graphite/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-graphite"></span>
+                  <span class="text-xs font-bold uppercase text-muted">42% гранта</span>
+                </div>
+                <div class="font-extrabold text-xl text-graphite mt-2">420 000 ₽</div>
+                <div class="font-bold text-sm text-graphite mt-1">Компоненты</div>
+                <ul class="text-xs text-muted mt-3 space-y-1.5 leading-relaxed">
+                  <li>• Модули Пельтье — 120 000 ₽</li>
+                  <li>• Аккумуляторы и контроллеры питания — 90 000 ₽</li>
+                  <li>• Микроконтроллеры — 80 000 ₽</li>
+                  <li>• Монтаж плат, макетирование, соединительные элементы — 70 000 ₽</li>
+                  <li>• Датчики температуры — 60 000 ₽</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white border border-graphite/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-warm"></span>
+                  <span class="text-xs font-bold uppercase text-muted">26% гранта</span>
+                </div>
+                <div class="font-extrabold text-xl text-graphite mt-2">260 000 ₽</div>
+                <div class="font-bold text-sm text-graphite mt-1">Разработка электроники и ПО</div>
+                <ul class="text-xs text-muted mt-3 space-y-1.5 leading-relaxed">
+                  <li>• Разработка схемы и платы устройства — 110 000 ₽</li>
+                  <li>• Алгоритмы управления температурой — 90 000 ₽</li>
+                  <li>• Программная отладка и прошивка — 60 000 ₽</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white border border-graphite/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-cold"></span>
+                  <span class="text-xs font-bold uppercase text-muted">23% гранта</span>
+                </div>
+                <div class="font-extrabold text-xl text-graphite mt-2">230 000 ₽</div>
+                <div class="font-bold text-sm text-graphite mt-1">Корпус и механическая часть</div>
+                <ul class="text-xs text-muted mt-3 space-y-1.5 leading-relaxed">
+                  <li>• 3D-модели для прототипа</li>
+                  <li>• Теплоизоляция и внутренние элементы конструкции</li>
+                  <li>• Крышка, уплотнения, механические элементы</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white border border-graphite/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-muted"></span>
+                  <span class="text-xs font-bold uppercase text-muted">9% гранта</span>
+                </div>
+                <div class="font-extrabold text-xl text-graphite mt-2">90 000 ₽</div>
+                <div class="font-bold text-sm text-graphite mt-1">Тестирование</div>
+                <ul class="text-xs text-muted mt-3 space-y-1.5 leading-relaxed">
+                  <li>• Испытания температурных режимов</li>
+                  <li>• Тестирование безопасности и энергоэффективности</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ КОНТАКТОВ -->
+    <section id="contacts" class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-7 sm:p-11 border border-graphite/10 shadow-soft">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-7 border-b border-graphite/10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-muted">Контакты проекта</span>
+              <h2 class="font-extrabold text-2xl sm:text-3xl text-graphite mt-1.5 tracking-tight">
+                Связь с руководителем проекта
+              </h2>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-milk text-xs font-semibold text-graphite self-start sm:self-auto">
+              <span class="w-2 h-2 rounded-full bg-graphite"></span>
+              <span>г. Уфа</span>
+            </span>
+          </div>
+
+          <div class="pt-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-muted">Руководитель проекта</div>
+              <div class="font-extrabold text-xl text-graphite leading-snug">
+                Харонов Амир Ильдарович
+              </div>
+              <div class="text-sm text-muted">г. Уфа</div>
+            </div>
+
+            <div class="md:col-span-6">
+              <div class="p-4 rounded-2xl bg-milk border border-graphite/10 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Телефон</div>
+                  <a
+                    href="tel:+79173452685"
+                    class="block font-bold text-base sm:text-lg text-graphite hover:text-warm transition-colors truncate mt-0.5"
+                  >
+                    +7 (917) 345-26-85
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  data-copy="+7 (917) 345-26-85"
+                  title="Скопировать номер телефона"
+                  class="copy-btn shrink-0 p-2.5 rounded-xl bg-white border border-graphite/10 text-graphite hover:bg-graphite hover:text-white transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="bg-white border-t border-graphite/10 py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-graphite text-white flex items-center justify-center font-extrabold text-sm">
+          Т+
+        </div>
+        <span class="font-extrabold text-lg text-graphite">ТермоПлюс</span>
+      </div>
+
+      <p class="text-sm text-muted text-center sm:text-right">
+        ТермоПлюс — интеллектуальный комфорт в каждой чашке
+      </p>
+    </div>
+  </footer>
+
+  <!-- Всплывающее уведомление -->
+  <div
+    id="copyToast"
+    class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-2xl bg-graphite text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-300"
+  >
+    Скопировано в буфер обмена
+  </div>
+
+  <script>
+    (function () {
+      const financeData = {
+        1: {
+          badge: '1 год • Пилотный запуск',
+          title: '20–30 шт. → до 100 000 ₽',
+          desc: 'Первая серийная партия, проверка спроса и сбор обратной связи от первых пользователей.'
+        },
+        2: {
+          badge: '2 год • Рост розничных продаж',
+          title: '200–300 шт. → 1–2 млн ₽',
+          desc: 'Масштабирование производства при себестоимости 3 000 ₽ и розничной цене 5 000–7 000 ₽.'
+        },
+        3: {
+          badge: '3 год • Масштабирование и B2B',
+          title: '1 000–1 200 шт. → 5–8 млн ₽',
+          desc: 'Выход на планируемую долю SOM (0,05% рынка РФ) и подключение корпоративного сегмента B2B.'
+        }
+      };
+
+      let toastTimer = null;
+
+      function updateMugState(tempValue) {
+        const tempSlider = document.getElementById('tempSlider');
+        const tempBadge = document.getElementById('tempBadge');
+        const mugDisplayTemp = document.getElementById('mugDisplayTemp');
+        const mugGlow = document.getElementById('mugGlow');
+        const mugLedDot = document.getElementById('mugLedDot');
+        const peltierRing = document.getElementById('peltierRing');
+        const steamContainer = document.getElementById('steamContainer');
+        const lidFrost = document.getElementById('lidFrost');
+        const bodyFrost = document.getElementById('bodyFrost');
+        const modeLabel = document.getElementById('modeLabel');
+        const modeSubLabel = document.getElementById('modeSubLabel');
+        const heroStatusDot = document.getElementById('heroStatusDot');
+        const presetColdBtn = document.getElementById('presetColdBtn');
+        const presetHotBtn = document.getElementById('presetHotBtn');
+
+        if (!tempSlider || !tempBadge || !mugDisplayTemp) return;
+
+        const temp = Number(tempValue);
+        tempSlider.value = String(temp);
+        tempBadge.textContent = temp + '°C';
+        mugDisplayTemp.textContent = temp + '°C';
+
+        const percent = ((temp - 4) / (70 - 4)) * 100;
+        const activeColor = temp <= 24 ? '#0096C7' : (temp >= 45 ? '#E85D04' : '#1C1C1C');
+        tempSlider.style.background =
+          'linear-gradient(to right, ' + activeColor + ' 0%, ' + activeColor + ' ' + percent + '%, #E5E4DF ' + percent + '%, #E5E4DF 100%)';
+
+        if (temp <= 24) {
+          const frostIntensity = Math.min(1, Math.max(0.25, (25 - temp) / 21));
+          if (mugGlow) mugGlow.style.background = '#0096C7';
+          if (mugLedDot) {
+            mugLedDot.style.background = '#0096C7';
+            mugLedDot.style.boxShadow = '0 0 10px #0096C7';
+          }
+          if (peltierRing) {
+            peltierRing.style.background = '#0096C7';
+            peltierRing.style.boxShadow = '0 0 16px #0096C7';
+          }
+          tempBadge.style.color = '#0096C7';
+          if (heroStatusDot) heroStatusDot.style.background = '#0096C7';
+
+          if (steamContainer) steamContainer.style.opacity = '0';
+          if (lidFrost) lidFrost.style.opacity = String(frostIntensity * 0.85);
+          if (bodyFrost) bodyFrost.style.opacity = String(frostIntensity * 0.9);
+
+          if (modeLabel) modeLabel.textContent = 'Режим: Активное охлаждение';
+          if (modeSubLabel) modeSubLabel.textContent = 'Холодный напиток без льда и разбавления водой';
+
+          if (presetColdBtn) presetColdBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-cold text-white shadow-sm';
+          if (presetHotBtn) presetHotBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-muted hover:text-graphite';
+        } else if (temp >= 45) {
+          const steamIntensity = Math.min(1, Math.max(0.35, (temp - 44) / 26));
+          if (mugGlow) mugGlow.style.background = '#E85D04';
+          if (mugLedDot) {
+            mugLedDot.style.background = '#E85D04';
+            mugLedDot.style.boxShadow = '0 0 10px #E85D04';
+          }
+          if (peltierRing) {
+            peltierRing.style.background = '#E85D04';
+            peltierRing.style.boxShadow = '0 0 16px #E85D04';
+          }
+          tempBadge.style.color = '#E85D04';
+          if (heroStatusDot) heroStatusDot.style.background = '#E85D04';
+
+          if (steamContainer) steamContainer.style.opacity = String(steamIntensity);
+          if (lidFrost) lidFrost.style.opacity = '0';
+          if (bodyFrost) bodyFrost.style.opacity = '0';
+
+          if (modeLabel) modeLabel.textContent = 'Режим: Активный нагрев';
+          if (modeSubLabel) {
+            modeSubLabel.textContent =
+              temp >= 60 && temp <= 70
+                ? 'Оптимальная зона 60–70°C для кофе и чая'
+                : 'Подогрев до заданной температуры с точностью ±1°C';
+          }
+
+          if (presetHotBtn) presetHotBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-warm text-white shadow-sm';
+          if (presetColdBtn) presetColdBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-muted hover:text-graphite';
+        } else {
+          if (mugGlow) mugGlow.style.background = '#6E6D68';
+          if (mugLedDot) {
+            mugLedDot.style.background = '#FFFFFF';
+            mugLedDot.style.boxShadow = '0 0 8px #FFFFFF';
+          }
+          if (peltierRing) {
+            peltierRing.style.background = '#FFFFFF';
+            peltierRing.style.boxShadow = '0 0 10px rgba(255,255,255,0.6)';
+          }
+          tempBadge.style.color = '#1C1C1C';
+          if (heroStatusDot) heroStatusDot.style.background = '#1C1C1C';
+
+          if (steamContainer) steamContainer.style.opacity = '0';
+          if (lidFrost) lidFrost.style.opacity = '0';
+          if (bodyFrost) bodyFrost.style.opacity = '0';
+
+          if (modeLabel) modeLabel.textContent = 'Режим: Точная стабилизация';
+          if (modeSubLabel) modeSubLabel.textContent = 'Поддержание тёплой температуры воды или напитка';
+
+          if (presetColdBtn) presetColdBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-muted hover:text-graphite';
+          if (presetHotBtn) presetHotBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-muted hover:text-graphite';
+        }
+      }
+
+      function selectFinanceYear(year) {
+        [1, 2, 3].forEach(function (y) {
+          const btn = document.getElementById('finBtn' + y);
+          const bar = document.getElementById('barYear' + y);
+          if (!btn || !bar) return;
+
+          if (y === year) {
+            btn.className = 'fin-year-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-graphite text-white shadow-sm';
+            bar.classList.remove('bg-graphite/25', 'bg-graphite/45');
+            bar.classList.add('bg-warm');
+          } else {
+            btn.className = 'fin-year-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-muted hover:text-graphite';
+            bar.classList.remove('bg-warm');
+            bar.classList.add(y === 1 ? 'bg-graphite/25' : 'bg-graphite/45');
+          }
+        });
+
+        const info = financeData[year];
+        const badgeEl = document.getElementById('finDetailBadge');
+        const titleEl = document.getElementById('finDetailTitle');
+        const descEl = document.getElementById('finDetailDesc');
+
+        if (info && badgeEl && titleEl && descEl) {
+          badgeEl.textContent = info.badge;
+          titleEl.textContent = info.title;
+          descEl.textContent = info.desc;
+        }
+      }
+
+      function showCopyToast(message) {
+        const toast = document.getElementById('copyToast');
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      function copyContact(text) {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showCopyToast('Скопировано: ' + text);
+        } catch (err) {
+          showCopyToast('Не удалось скопировать');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const tempSlider = document.getElementById('tempSlider');
+        const presetColdBtn = document.getElementById('presetColdBtn');
+        const presetHotBtn = document.getElementById('presetHotBtn');
+
+        if (tempSlider) {
+          tempSlider.addEventListener('input', function (e) {
+            updateMugState(e.target.value);
+          });
+        }
+
+        if (presetColdBtn) {
+          presetColdBtn.addEventListener('click', function () {
+            updateMugState(8);
+          });
+        }
+
+        if (presetHotBtn) {
+          presetHotBtn.addEventListener('click', function () {
+            updateMugState(65);
+          });
+        }
+
+        updateMugState(65);
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+          });
+        }
+
+        if (mobileMenu && mobileLinks.length > 0) {
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileMenu.classList.add('hidden');
+            });
+          });
+        }
+
+        const toggleInvestorsBtn = document.getElementById('toggleInvestorsBtn');
+        const toggleInvestorsText = document.getElementById('toggleInvestorsText');
+        const toggleInvestorsIcon = document.getElementById('toggleInvestorsIcon');
+        const investorsBody = document.getElementById('investorsBody');
+
+        if (toggleInvestorsBtn && investorsBody) {
+          toggleInvestorsBtn.addEventListener('click', function () {
+            const isHidden = investorsBody.classList.toggle('hidden');
+            toggleInvestorsBtn.setAttribute('aria-expanded', String(!isHidden));
+            if (toggleInvestorsText) {
+              toggleInvestorsText.textContent = isHidden ? 'Развернуть раздел' : 'Свернуть раздел';
+            }
+            if (toggleInvestorsIcon) {
+              toggleInvestorsIcon.classList.toggle('rotate-180', !isHidden);
+            }
+          });
+        }
+
+        const finYearBtns = document.querySelectorAll('.fin-year-btn');
+        finYearBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const yr = Number(btn.getAttribute('data-year'));
+            if (yr) selectFinanceYear(yr);
+          });
+        });
+
+        const copyBtns = document.querySelectorAll('.copy-btn');
+        copyBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const val = btn.getAttribute('data-copy');
+            if (val) copyContact(val);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
